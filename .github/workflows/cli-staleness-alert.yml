@@ -5,6 +5,8 @@ on:
     # Weekly, Mondays 06:23 UTC (off the top of the hour to avoid load spikes)
     - cron: '23 6 * * 1'
   workflow_dispatch: {}
+  repository_dispatch:
+    types: [cli-published]
 
 # Alert-only: this workflow never bumps the pin, publishes, or modifies the
 # repository. GITHUB_TOKEN only (no PAT); issues:write is the single scope
