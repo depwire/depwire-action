@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.10
+
+- Bump the default `depwire-cli` pin from `1.28.3` to `1.29.0`, including
+  explicit unavailable values and error status in `verify_change` output.
+  The Action uses `parse`/`health` and does not consume that output.
+- Trigger the CLI staleness check on `cli-published` repository dispatches,
+  while continuing to resolve the latest version from npm.
+- Upgrade to Action `v1.0.10` when released (or its release commit), and update
+  any explicit `depwire-version` pin to `1.29.0`; older pins remain unchanged.
+
 ## 1.0.9
 
 - Bump the default `depwire-cli` pin from `1.28.2` to `1.28.3`, fixing a
