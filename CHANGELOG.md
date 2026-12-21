@@ -2,13 +2,16 @@
 
 ## 1.0.11
 
-- Bump the default `depwire-cli` pin from `1.29.0` to `1.29.1`. The CLI change
-  only affects running `depwire` with no subcommand on a non-interactive stdin,
-  which now starts the MCP server. The Action always runs `parse`/`health`, so
-  analysis results are unchanged.
+- Bump the default `depwire-cli` pin from `1.29.0` to `1.29.2`. The Action runs
+  only `parse`/`health`; neither CLI release changes the parser, graph or health
+  scoring, so analysis results are unchanged.
+- CLI 1.29.2 updates dependencies for security advisories, stops `depwire diff`
+  from touching the working folder, and makes `security_scan` text repeatable.
+- CLI 1.29.1 starts the MCP server when `depwire` runs with no subcommand on a
+  non-interactive stdin.
 - Correct the README: the staleness alert also covers patch releases.
 - Upgrade to Action `v1.0.11` when released (or its release commit), and update
-  any explicit `depwire-version` pin to `1.29.1`; older pins remain unchanged.
+  any explicit `depwire-version` pin to `1.29.2`; older pins remain unchanged.
 
 ## 1.0.10
 

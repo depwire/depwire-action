@@ -4,7 +4,7 @@ Run as a non-root user (the unreadable-file case requires real permission denial
 
 ```sh
 npm ci
-npm install -g depwire-cli@1.29.1
+npm install -g depwire-cli@1.29.2
 npm run test:integration
 ```
 
@@ -24,11 +24,12 @@ The V2 base/PR sources reproduce the prior 1.20.2 fixture. Assertions cover:
 - Empty parse exit 2 and a complete Action flow producing “nothing to analyze”.
 - A complete Action flow on `security;touch${IFS}INJECTION_MARKER;#`, with a
   generated comment, health output, no failure, and no marker file.
-- A direct CLI `diff` on the same branch, exercising the exact branch-restoration
-  sink fixed in 1.21.1: the literal branch is restored and no marker is created.
+- A direct CLI `diff` on the same branch, covering the injection sink fixed in
+  1.21.1: the literal branch is still checked out and no marker is created.
+  Since 1.29.2 the CLI diffs in a temporary worktree and never switches branches.
   The Action itself invokes `parse`/`health` and uses argument-array git calls.
 
-The fixture targets registry CLI 1.29.1. See the repository changelog for
+The fixture targets registry CLI 1.29.2. See the repository changelog for
 historical CLI compatibility verification.
 
 Installation uses `npm install -g depwire-cli@<version>` in `src/depwire.ts`.
