@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.12
+
+- Bump the default `depwire-cli` pin from `1.29.2` to `1.29.3`.
+- Fix PR comments that could compare against a wrong base graph. The Action
+  parses the PR branch and then the base branch in the same folder, and the
+  CLI's saved parse cache could carry results from the first into the second:
+  when the PR moved or deleted an imported file, changed `tsconfig.json` paths,
+  or made a same-size edit after the first 4 KB of a file. CLI 1.29.3 compares
+  files in full and parses everything again when the file list or path settings
+  change. Health deltas and impact counts can therefore differ from `v1.0.11`
+  on such PRs.
+- The parser, graph format and health scoring are unchanged.
+- Upgrade to Action `v1.0.12` when released (or its release commit), and update
+  any explicit `depwire-version` pin to `1.29.3`; older pins remain unchanged.
+
 ## 1.0.11
 
 - Bump the default `depwire-cli` pin from `1.29.0` to `1.29.2`. The Action runs
