@@ -4,7 +4,7 @@ Run as a non-root user (the unreadable-file case requires real permission denial
 
 ```sh
 npm ci
-npm install -g depwire-cli@1.29.3
+npm install -g depwire-cli@1.29.4
 npm run test:integration
 ```
 
@@ -29,7 +29,7 @@ The V2 base/PR sources reproduce the prior 1.20.2 fixture. Assertions cover:
   Since 1.29.2 the CLI diffs in a temporary worktree and never switches branches.
   The Action itself invokes `parse`/`health` and uses argument-array git calls.
 
-The fixture targets registry CLI 1.29.3. See the repository changelog for
+The fixture targets registry CLI 1.29.4. See the repository changelog for
 historical CLI compatibility verification.
 
 Installation uses `npm install -g depwire-cli@<version>` in `src/depwire.ts`.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.13
+
+- Bump the default `depwire-cli` pin from `1.29.3` to `1.29.4`. The Action runs
+  only `parse`/`health`; the parser, graph format and health scoring are
+  unchanged, so PR comments are expected to stay the same.
+- CLI 1.29.4 gives the same output for the same code whatever the computer's
+  language or time zone, and no longer cuts off long output from `whatif`,
+  `security --fail-on`, `verify-change` and `query --json`. The Action does not
+  use those commands.
+- Upgrade to Action `v1.0.13` when released (or its release commit), and update
+  any explicit `depwire-version` pin to `1.29.4`; older pins remain unchanged.
+
 ## 1.0.12
 
 - Bump the default `depwire-cli` pin from `1.29.2` to `1.29.3`.
